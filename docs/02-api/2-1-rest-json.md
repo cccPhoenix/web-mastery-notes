@@ -1,10 +1,7 @@
 # 2-1 REST API、请求方法与 JSON
 
-<span class="status-badge status-locked">未解锁</span>
+> 状态：尚未解锁。完成本节排错验收后写入完整正文。
 
-!!! abstract "防剧透锁定中"
-    为保证每关硬核排错与费曼复述的真实效果，本页将在你通关对应关卡后自动沉淀完整笔记、图解与报错速查卡。
+## 本节要点
 
-## 本关通关目标
-
-- 读懂 URL 路径参数、Query 参数与 JSON Body，`GET`/`POST`/`PUT`/`DELETE` 语义，并用 `curl -v` 透视请求。
+- 看懂路径参数、Query 参数、JSON 请求体与常用 HTTP 方法，并用 `curl -v` 核对真实请求。

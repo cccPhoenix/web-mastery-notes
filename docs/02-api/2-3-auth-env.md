@@ -1,10 +1,7 @@
 # 2-3 API Key、Token 与 `.env` 鉴权
 
-<span class="status-badge status-locked">未解锁</span>
+> 状态：尚未解锁。完成本节排错验收后写入完整正文。
 
-!!! abstract "防剧透锁定中"
-    为保证每关硬核排错与费曼复述的真实效果，本页将在你通关对应关卡后自动沉淀完整笔记、图解与报错速查卡。
+## 本节要点
 
-## 本关通关目标
-
-- 看懂 `Authorization: Bearer` 鉴权、为什么 `.env` 读不到、以及如何防止密钥泄露到 Git。
+- 理解 `Authorization: Bearer` 鉴权方式、`.env` 读取机制与密钥防泄露规范。

@@ -1,10 +1,7 @@
 # 2-4 SSE 流式、WebSocket 与 Webhook
 
-<span class="status-badge status-locked">未解锁</span>
+> 状态：尚未解锁。完成本节排错验收后写入完整正文。
 
-!!! abstract "防剧透锁定中"
-    为保证每关硬核排错与费曼复述的真实效果，本页将在你通关对应关卡后自动沉淀完整笔记、图解与报错速查卡。
+## 本节要点
 
-## 本关通关目标
-
-- 分清大模型逐字输出（SSE）、双向实时通信（WebSocket）与事件回调（Webhook）的适用场景与排错点。
+- 分清 SSE、WebSocket 与 Webhook 的通信模型、适用场景及典型排错点。
