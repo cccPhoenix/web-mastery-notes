@@ -402,10 +402,93 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 服务端为什么要“监听”
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. IP、端口与端口冲突
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-127001-0000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 127.0.0.1 与 0.0.0.0 的区别
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lsof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 用 lsof 核查监听与解决冲突
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 常见故障与精准修复指令
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 常见故障与精准修复指令">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本节要点
+        场景：服务已启动，本机能通但外部 / 容器外连不上
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eaddrinuse-address-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        场景：重启报错 EADDRINUSE / Address already in use
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考资料
       
     </span>
   </a>
@@ -1395,10 +1478,93 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 服务端为什么要“监听”
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. IP、端口与端口冲突
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-127001-0000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 127.0.0.1 与 0.0.0.0 的区别
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lsof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 用 lsof 核查监听与解决冲突
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 常见故障与精准修复指令
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 常见故障与精准修复指令">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本节要点
+        场景：服务已启动，本机能通但外部 / 容器外连不上
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eaddrinuse-address-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        场景：重启报错 EADDRINUSE / Address already in use
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考资料
       
     </span>
   </a>
@@ -1426,12 +1592,120 @@
 
 
 <h1 id="1-1-ip-127001-vs-0000">1-1 IP、端口与 <code>127.0.0.1</code> vs <code>0.0.0.0</code><a class="headerlink" href="#1-1-ip-127001-vs-0000" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>状态：当前章节（进行中）。完成本节排错验收后写入完整正文。</p>
-</blockquote>
-<h2 id="_1">本节要点<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="1">1. 服务端为什么要“监听”<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>普通脚本（如数据处理脚本）从头执行到尾就会退出；后端程序（Server）则需要常驻后台，等待外部请求到来再处理并返回结果。</p>
+<p>一台机器上同时运行着大量进程。操作系统要判断“外部发来的数据包该交给哪个进程”，依赖的就是<strong>监听（LISTEN）</strong>：</p>
 <ul>
-<li>理解 IP 与端口的职责、监听地址 <code>127.0.0.1</code> 与 <code>0.0.0.0</code> 的区别，以及如何用 <code>lsof</code> 查出端口冲突。</li>
+<li><strong>服务端进程（接听方）</strong>：启动时向操作系统申请占用某个「网卡 IP + 端口」，进入 <code>LISTEN</code> 状态，等待连接。</li>
+<li><strong>客户端（拨号方）</strong>：浏览器、<code>curl</code>、前端代码或手机 App，需要数据时主动向 <code>目标IP:目标端口</code> 发起连接。</li>
+</ul>
+<p>常见的启动命令本质都是在声明“谁来监听、听哪张网卡、听哪个端口”：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">程序 / 组合</th>
+<th style="text-align: left;">分工</th>
+<th style="text-align: left;">常见默认监听</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>FastAPI</code> + <code>Uvicorn</code></td>
+<td style="text-align: left;">FastAPI 写接口业务逻辑；Uvicorn 负责占端口监听与收发 HTTP 报文</td>
+<td style="text-align: left;"><code>127.0.0.1:8000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mkdocs serve</code></td>
+<td style="text-align: left;">本地文档预览服务端</td>
+<td style="text-align: left;"><code>127.0.0.1:8000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ollama</code></td>
+<td style="text-align: left;">本地大模型推理服务</td>
+<td style="text-align: left;"><code>127.0.0.1:11434</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Vite</code> / <code>Next.js</code></td>
+<td style="text-align: left;">前端开发服务器（内置监听）</td>
+<td style="text-align: left;"><code>localhost:5173</code> / <code>:3000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-ip">2. IP、端口与端口冲突<a class="headerlink" href="#2-ip" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>IP</strong>：定位到具体机器的某张网卡。</li>
+<li><strong>端口（0–65535）</strong>：定位这台机器上的具体进程（如 HTTP 默认 <code>80</code>，HTTPS 默认 <code>443</code>，SSH 默认 <code>22</code>）。</li>
+<li><strong>唯一性规则</strong>：同一台机器、同一张网卡的同一个端口，同一时刻只能被一个进程监听。如果旧进程没退出，新进程再绑定同一端口会直接报错：</li>
+<li>Python（macOS）：<code>OSError: [Errno 48] Address already in use</code></li>
+<li>Node.js：<code>Error: listen EADDRINUSE: address already in use :::8000</code></li>
+</ul>
+<blockquote>
+<p>注意：即使旧进程只监听在 <code>127.0.0.1:8000</code>，新进程尝试监听 <code>0.0.0.0:8000</code> 依然会触发端口冲突，因为 <code>0.0.0.0</code> 覆盖了包含 <code>127.0.0.1</code> 在内的全部网卡。</p>
+</blockquote>
+<h2 id="3-127001-0000">3. <code>127.0.0.1</code> 与 <code>0.0.0.0</code> 的区别<a class="headerlink" href="#3-127001-0000" title="Permanent link">&para;</a></h2>
+<p>一台机器通常至少有两类网卡：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">网卡</th>
+<th style="text-align: left;">典型地址</th>
+<th style="text-align: left;">作用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">回环网卡 <code>lo0</code></td>
+<td style="text-align: left;"><code>127.0.0.1</code>（别名 <code>localhost</code>）</td>
+<td style="text-align: left;">纯软件虚拟通道，流量不出本机</td>
+</tr>
+<tr>
+<td style="text-align: left;">对外网卡 <code>en0</code> / <code>eth0</code></td>
+<td style="text-align: left;"><code>192.168.x.x</code>（局域网）/ <code>172.17.x.x</code>（容器）/ 公网 IP</td>
+<td style="text-align: left;">接收来自局域网、宿主机转发或公网的流量</td>
+</tr>
+</tbody>
+</table>
+<p>因此服务端绑定地址（Bind Address）的差异非常直接：</p>
+<ul>
+<li><strong>绑定 <code>127.0.0.1:8000</code></strong>：只监听回环网卡 <code>lo0</code>。本机可以访问，局域网设备、公网访问、或 Docker 宿主机经 <code>-p</code> 映射进来的流量走的是对外网卡，全部被拒。</li>
+<li><strong>绑定 <code>0.0.0.0:8000</code></strong>：通配“监听本机所有网卡”（回环网卡与对外网卡同时开放）。注意 <code>0.0.0.0</code> 只用于服务端监听配置，客户端访问时仍应填写具体地址（本机用 <code>127.0.0.1</code> 或 <code>localhost</code>，外部用机器实际 IP）。</li>
+</ul>
+<h2 id="4-lsof">4. 用 <code>lsof</code> 核查监听与解决冲突<a class="headerlink" href="#4-lsof" title="Permanent link">&para;</a></h2>
+<p>在 macOS 上用一条命令即可同时看清“谁占了端口”以及“它监听在哪张网卡”：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 查看 8000 端口的监听情况</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8000<span class="w"> </span>-sTCP:LISTEN
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 查看本机全部处于 LISTEN 状态的 TCP 端口</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP<span class="w"> </span>-sTCP:LISTEN
+</span></code></pre></div>
+<p>典型输出对比：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Python  35244 a23292    3u  IPv4 0xab239b521dbe8b31      0t0  TCP 127.0.0.1:18765 (LISTEN)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Python  35244 a23292    5u  IPv4 0xd40bce48150cc012      0t0  TCP *:18766 (LISTEN)
+</span></code></pre></div>
+<p>读法要点：</p>
+<ul>
+<li><code>-n</code>：不反查域名，直接显示数字 IP；<code>-P</code>：不翻译服务名，直接显示数字端口；<code>-sTCP:LISTEN</code>：只过滤监听态。</li>
+<li><code>NAME</code> 列出现 <code>127.0.0.1:8000 (LISTEN)</code> 表示仅监听本机回环；出现 <strong><code>*:8000 (LISTEN)</code></strong> 里的 <code>*</code> 就表示绑定了 <strong><code>0.0.0.0</code></strong>（全网卡）。</li>
+<li>端口被旧进程占住时，取对应 <code>PID</code> 执行 <code>kill &lt;PID&gt;</code>（无响应再 <code>kill -9 &lt;PID&gt;</code>）。</li>
+</ul>
+<h2 id="5">5. 常见故障与精准修复指令<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="_1">场景：服务已启动，本机能通但外部 / 容器外连不上<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>排查特征</strong>：启动日志显示 <code>running on http://127.0.0.1:8000</code>，或 <code>lsof</code> 的 <code>NAME</code> 列为 <code>127.0.0.1:8000 (LISTEN)</code>。</li>
+<li><strong>给 AI 的精准指令</strong>：</li>
+</ul>
+<blockquote>
+<p>把后端服务（启动命令 / Uvicorn 配置 / Dockerfile 的 CMD）的监听 host 从 <code>127.0.0.1</code> 改为 <code>0.0.0.0</code>，端口保持 <code>8000</code> 不变，不要改动客户端请求地址或其他业务逻辑。</p>
+</blockquote>
+<h3 id="eaddrinuse-address-already-in-use">场景：重启报错 <code>EADDRINUSE</code> / <code>Address already in use</code><a class="headerlink" href="#eaddrinuse-address-already-in-use" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>排查动作</strong>：执行 <code>lsof -nP -iTCP:8000 -sTCP:LISTEN</code> 查出占用该端口的旧进程 <code>PID</code>，确认无用后 <code>kill &lt;PID&gt;</code> 再重新启动，或将当前服务改到空闲端口。</li>
+</ul>
+<h2 id="_2">参考资料<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">IANA Service Name and Transport Protocol Port Number Registry</a></li>
+<li><a href="https://www.uvicorn.org/settings/">Uvicorn Deployment &amp; Settings</a></li>
 </ul>
 
 

@@ -1359,22 +1359,28 @@
 
 
 <h1 id="_1">高频报错字典<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>按报错特征记录根因、核查手段与修复思路。每完成一节内容后同步补充对应词条。</p>
+<p>按报错特征记录根因、核查手段与修复思路，随章节进度持续补充。</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">报错特征</th>
 <th style="text-align: left;">对应章节</th>
 <th style="text-align: left;">根因</th>
-<th style="text-align: left;">修复方向</th>
+<th style="text-align: left;">核查与给 AI 的精准修复方向</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">待补充</td>
-<td style="text-align: left;">1-1 起</td>
-<td style="text-align: left;">通关对应章节后收录</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">服务本机可访问，但外部设备或 Docker 宿主机连不上（日志见 <code>127.0.0.1:&lt;port&gt;</code>）</td>
+<td style="text-align: left;">1-1</td>
+<td style="text-align: left;">服务端仅绑定了回环网卡 <code>lo0</code>（<code>127.0.0.1</code>），对外网卡未监听</td>
+<td style="text-align: left;">用 <code>lsof -nP -iTCP:&lt;port&gt; -sTCP:LISTEN</code> 确认是否为 <code>127.0.0.1:&lt;port&gt;</code>；让 AI 将启动命令/配置中的监听 host 从 <code>127.0.0.1</code> 改为 <code>0.0.0.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EADDRINUSE</code> / <code>OSError: [Errno 48] Address already in use</code></td>
+<td style="text-align: left;">1-1</td>
+<td style="text-align: left;">目标端口已被另一个进程占用（旧进程未退出或端口冲突）</td>
+<td style="text-align: left;">用 <code>lsof -nP -iTCP:&lt;port&gt; -sTCP:LISTEN</code> 查出占用进程 <code>PID</code>，<code>kill &lt;PID&gt;</code> 释放端口，或改用空闲端口</td>
 </tr>
 </tbody>
 </table>

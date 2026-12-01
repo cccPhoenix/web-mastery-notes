@@ -1369,10 +1369,22 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">待补充</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">1-1 起</td>
+<td style="text-align: left;">查某个端口被谁占、监听在哪张网卡</td>
+<td style="text-align: left;"><code>lsof -nP -iTCP:8000 -sTCP:LISTEN</code></td>
+<td style="text-align: left;"><code>COMMAND</code>/<code>PID</code> 看进程；<code>NAME</code> 列看是 <code>127.0.0.1:8000</code> 还是 <code>*:8000</code>（<code>0.0.0.0</code>）</td>
+<td style="text-align: left;">1-1</td>
+</tr>
+<tr>
+<td style="text-align: left;">查看本机全部监听端口</td>
+<td style="text-align: left;"><code>lsof -nP -iTCP -sTCP:LISTEN</code></td>
+<td style="text-align: left;">扫一遍本机开放的端口和绑定范围</td>
+<td style="text-align: left;">1-1</td>
+</tr>
+<tr>
+<td style="text-align: left;">结束占用端口的旧进程</td>
+<td style="text-align: left;"><code>kill &lt;PID&gt;</code>（强制：<code>kill -9 &lt;PID&gt;</code>）</td>
+<td style="text-align: left;">配合 <code>lsof</code> 查到的 <code>PID</code> 使用</td>
+<td style="text-align: left;">1-1</td>
 </tr>
 </tbody>
 </table>
