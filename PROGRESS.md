@@ -13,11 +13,11 @@
 - **知识沉淀规则（防剧透）**：仅在学习者通关该节后，才把该关的精讲、图示、实操观察与排错要点写入对应的 `docs/` Markdown 文件，同步更新 `docs/cheatsheet/errors.md`、`docs/cheatsheet/commands.md`、`docs/index.md` 和本文件，最后提交到 `main` 并执行 `.venv/bin/mkdocs gh-deploy --force` 同步发布至 `https://cccphoenix.github.io/web-mastery-notes/`。
 
 ## 当前进度
-- **当前待挑战关卡**：`1-1`（IP、端口与 `127.0.0.1` vs `0.0.0.0`）
-- **总进度**：`0 / 21`
+- **当前待挑战关卡**：`1-2`（DNS、域名与 `/etc/hosts`）
+- **总进度**：`1 / 21`
 
 ## 关卡清单
-- [ ] `1-1` IP、端口与 `127.0.0.1` vs `0.0.0.0`
+- [x] `1-1` IP、端口与 `127.0.0.1` vs `0.0.0.0`
 - [ ] `1-2` DNS、域名与 `/etc/hosts`
 - [ ] `1-3` TCP 连接与三大经典报错
 - [ ] `1-4` HTTP 与 HTTPS 报文解剖
