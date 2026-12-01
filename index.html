@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="面向架构理解与 AI 精准排错的系统化 Web / 网络 / API / Docker 通关笔记">
+        <meta name="description" content="网络、API、Web、Docker、反向代理与排错实战笔记">
       
       
         <meta name="author" content="cccPhoenix">
@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="01-network/">
+        <link rel="next" href="01-network/1-1-ip-port-bind/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Web 全链路实战手册 - Web 全链路实战手册</title>
+        <title>Web 全链路实战手册</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Web 全链路实战手册
+              首页
             
           </span>
         </div>
@@ -265,33 +265,22 @@
   
   
   
-    
-    
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
         
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
           
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="." class="md-nav__link md-nav__link--active">
-              
   
   
   <span class="md-ellipsis">
     
   
-    首页与闯关地图
+    首页
   
 
     
@@ -299,25 +288,77 @@
   
   
 
-            </a>
-            
-          </div>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    首页与闯关地图
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 请求全链路概览
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-0-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 学习进度（0 / 21）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 本地渲染文档
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -331,20 +372,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -355,9 +382,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="01-network/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -371,14 +397,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
@@ -390,8 +410,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -520,20 +538,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -544,9 +548,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="02-api/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -560,14 +563,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
@@ -579,8 +576,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -624,7 +619,7 @@
   <span class="md-ellipsis">
     
   
-    2-2 状态码与 Header 密码本
+    2-2 状态码与 Header 速查
   
 
     
@@ -709,20 +704,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -733,9 +714,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="03-web/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -749,14 +729,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
@@ -768,8 +742,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -841,7 +813,7 @@
   <span class="md-ellipsis">
     
   
-    3-3 CORS 跨域报错彻底终结
+    3-3 CORS 跨域原理与排查
   
 
     
@@ -898,20 +870,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -922,9 +880,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="04-docker/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -938,14 +895,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
@@ -957,8 +908,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1058,7 +1007,7 @@
   <span class="md-ellipsis">
     
   
-    4-4 逐行精读 Dockerfile 与 Compose
+    4-4 精读 Dockerfile 与 docker-compose.yml
   
 
     
@@ -1087,18 +1036,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -1109,9 +1046,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="05-deploy/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1125,14 +1061,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -1144,8 +1074,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1161,7 +1089,7 @@
   <span class="md-ellipsis">
     
   
-    5-1 正向代理 vs 反向代理 (Nginx)
+    5-1 正向代理与反向代理 (Nginx)
   
 
     
@@ -1189,7 +1117,7 @@
   <span class="md-ellipsis">
     
   
-    5-2 读懂 Nginx 配置与 502/504
+    5-2 Nginx 配置与 502 / 504 排查
   
 
     
@@ -1246,16 +1174,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -1266,9 +1184,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="06-ai-traps/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1282,14 +1199,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -1301,8 +1212,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1375,16 +1284,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -1395,15 +1294,14 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="cheatsheet/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
     
   
-    排错手册
+    排错速查
   
 
     
@@ -1411,27 +1309,19 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    排错手册
+    排错速查
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1447,7 +1337,7 @@
   <span class="md-ellipsis">
     
   
-    高频报错字典 & AI 指挥话术
+    高频报错字典
   
 
     
@@ -1475,7 +1365,7 @@
   <span class="md-ellipsis">
     
   
-    排错命令与 .env 工具箱
+    排错命令工具箱
   
 
     
@@ -1523,10 +1413,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#web_1" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Web 请求全景心智图
+        1 请求全链路概览
       
     </span>
   </a>
@@ -1534,93 +1424,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#2-0-21" class="md-nav__link">
     <span class="md-ellipsis">
       
-        六大知识板块
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="六大知识板块">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#01" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        01 网络底层
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#02-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        02 API 通信
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#03-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        03 Web 架构
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#04-docker" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        04 Docker 容器
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#05" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        05 代理与部署
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#06-ai" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        06 AI 高频坑
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#0-21" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        实时闯关进度看板（0 / 21）
+        2 学习进度（0 / 21）
       
     </span>
   </a>
@@ -1628,10 +1435,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        随课成长的两本速查宝典
+        3 本地渲染文档
       
     </span>
   </a>
@@ -1659,203 +1466,152 @@
 
 
 <h1 id="web">Web 全链路实战手册<a class="headerlink" href="#web" title="Permanent link">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">这套手册是为你量身定制的</p>
-<p><strong>核心目标</strong>：不陷入繁琐的业务代码手写，而是彻底拆开「网络、API、Web、Docker、代理与部署」的黑盒，做到<strong>看懂整体架构、逐行读懂配置文件与 API 文档、独立定位报错源头、精准指挥 AI 修复问题</strong>。</p>
-<p><strong>防剧透成长机制</strong>：本站采用 <strong>闯关解锁模式</strong>。每一关在对话中通过「交互图解 + 真实命令观察 + 硬核排错/费曼复述」验收后，对应关卡的精讲总结、个人复盘与排错词条才会写入本站。</p>
-</div>
-<hr />
-<h2 id="web_1">Web 请求全景心智图<a class="headerlink" href="#web_1" title="Permanent link">&para;</a></h2>
-<p>下面这张图串起了你将要彻底打通的全部 6 大知识板块——通关之后，当你再看到任何一行报错日志，都能瞬间在这张图上指出<strong>“是哪一跳断了”</strong>：</p>
+<p>本手册记录 Web 开发与开源项目部署中最常碰到的底层概念与排错方法，覆盖网络连接、API 通信、浏览器调试、Docker 容器、反向代理和 AI 项目网络问题。目标不是背语法，而是能看懂架构与配置文件、快速定位报错原因、并准确描述修复需求。</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a>web-mastery-notes
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>├── 01 网络底层      IP、端口、绑定地址、DNS、TCP 报错、HTTP/HTTPS
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>├── 02 API 通信      REST、状态码、Header、鉴权与 .env、SSE / WebSocket / Webhook
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>├── 03 Web 架构      前后端分工、DevTools 抓包、CORS 跨域、Cookie / Session / JWT
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>├── 04 Docker 容器   镜像与容器、-p / -v、容器网络与 localhost 陷阱、Dockerfile / Compose
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>├── 05 代理与部署    Nginx 反向代理、502 / 504、公网安全组、HTTPS 与内网穿透
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>├── 06 AI 高频坑     HTTP_PROXY / NO_PROXY 冲突、SSE 流式截断、容器连宿主机 Ollama
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a>└── 排错速查         高频报错字典、一线排错命令
+</span></code></pre></div></td></tr></table></div>
+<h2 id="1">1 请求全链路概览<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>绝大多数 Web / AI 项目的报错，本质上都是下面这条链路里的某一跳断了：</p>
 <pre class="mermaid"><code>flowchart LR
-    B["🌐 浏览器 / 前端页面&lt;br/&gt;(03 Web 架构 &amp; DevTools)"] --&gt;|"DNS 解析 + HTTPS&lt;br/&gt;(01 网络底层)"| N["🔀 反向代理 Nginx&lt;br/&gt;(05 代理与部署)"]
-    N --&gt;|"转发请求 / 502 &amp; 504"| D["🐳 Docker 容器内后端&lt;br/&gt;(04 容器网络 &amp; 端口映射)"]
-    D &lt;--&gt;|"REST / JSON / SSE 流式&lt;br/&gt;(02 API 通信)"| AI["🤖 大模型 API / 宿主机 Ollama&lt;br/&gt;(06 AI 高频网络坑)"]
-    T["🧰 排错工具箱&lt;br/&gt;curl · lsof · docker logs · .env"] -.-&gt;|"全程透视定位"| B
-    T -.-&gt;|"全程透视定位"| N
-    T -.-&gt;|"全程透视定位"| D
-    T -.-&gt;|"全程透视定位"| AI</code></pre>
-<hr />
-<h2 id="_1">六大知识板块<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<div class="grid-cards">
-<div class="module-card">
-<h3 id="01"><a href="01-network/">01 网络底层</a><a class="headerlink" href="#01" title="Permanent link">&para;</a></h3>
-<p>拆解 IP、端口、<code>127.0.0.1</code> vs <code>0.0.0.0</code>、DNS、TCP 三大经典报错与 HTTPS 证书，看懂一切“连不上”。</p>
-</div>
-<div class="module-card">
-<h3 id="02-api"><a href="02-api/">02 API 通信</a><a class="headerlink" href="#02-api" title="Permanent link">&para;</a></h3>
-<p>看懂 REST、请求方法、状态码、Header、API Key / <code>.env</code> 鉴权，以及大模型 SSE 流式与 WebSocket。</p>
-</div>
-<div class="module-card">
-<h3 id="03-web"><a href="03-web/">03 Web 架构</a><a class="headerlink" href="#03-web" title="Permanent link">&para;</a></h3>
-<p>搞清前后端分工、熟练用 F12 Network 抓包判责、终结 CORS 跨域噩梦，理清 Cookie / Session / JWT。</p>
-</div>
-<div class="module-card">
-<h3 id="04-docker"><a href="04-docker/">04 Docker 容器</a><a class="headerlink" href="#04-docker" title="Permanent link">&para;</a></h3>
-<p>透视镜像/容器、端口映射 <code>-p</code>、数据卷 <code>-v</code>、容器内 <code>localhost</code> 陷阱，逐行精读 <code>Dockerfile</code> 与 <code>docker-compose.yml</code>。</p>
-</div>
-<div class="module-card">
-<h3 id="05"><a href="05-deploy/">05 代理与部署</a><a class="headerlink" href="#05" title="Permanent link">&para;</a></h3>
-<p>区分正向与反向代理、看懂 Nginx 配置与 <code>502</code>/<code>504</code> 报错，打通云服务器防火墙、HTTPS 与内网穿透。</p>
-</div>
-<div class="module-card">
-<h3 id="06-ai"><a href="06-ai-traps/">06 AI 高频坑</a><a class="headerlink" href="#06-ai" title="Permanent link">&para;</a></h3>
-<p>专治 <code>HTTP_PROXY</code>/<code>NO_PROXY</code> 与梯子玄学、大模型流式响应超时、以及 Docker 容器连宿主机 Ollama 失败。</p>
-</div>
-</div>
-<hr />
-<h2 id="0-21">实时闯关进度看板（0 / 21）<a class="headerlink" href="#0-21" title="Permanent link">&para;</a></h2>
+    B["浏览器 / 前端"] --&gt;|"DNS + HTTPS"| N["反向代理 Nginx"]
+    N --&gt;|"转发 / 502 &amp; 504"| D["Docker 容器内后端"]
+    D &lt;--&gt;|"REST / JSON / SSE"| AI["外部 API / 宿主机服务"]</code></pre>
+<h2 id="2-0-21">2 学习进度（0 / 21）<a class="headerlink" href="#2-0-21" title="Permanent link">&para;</a></h2>
+<p>各章节采用通关后写入的方式更新，左侧目录可直接翻阅对应页面。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">篇章</th>
-<th style="text-align: left;">关卡</th>
-<th style="text-align: left;">核心主题</th>
+<th style="text-align: left;">章节</th>
+<th style="text-align: left;">主题</th>
 <th style="text-align: left;">状态</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>01 网络底层</strong></td>
-<td style="text-align: left;"><a href="01-network/1-1-ip-port-bind/">1-1</a></td>
+<td style="text-align: left;">1-1</td>
 <td style="text-align: left;">IP、端口与 <code>127.0.0.1</code> vs <code>0.0.0.0</code></td>
-<td style="text-align: left;"><span class="status-badge status-active">待挑战</span></td>
+<td style="text-align: left;">进行中</td>
 </tr>
 <tr>
-<td style="text-align: left;">01 网络底层</td>
-<td style="text-align: left;"><a href="01-network/1-2-dns-hosts/">1-2</a></td>
+<td style="text-align: left;">1-2</td>
 <td style="text-align: left;">DNS、域名与 <code>/etc/hosts</code></td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">01 网络底层</td>
-<td style="text-align: left;"><a href="01-network/1-3-tcp-errors/">1-3</a></td>
+<td style="text-align: left;">1-3</td>
 <td style="text-align: left;">TCP 连接与三大经典报错</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">01 网络底层</td>
-<td style="text-align: left;"><a href="01-network/1-4-http-https/">1-4</a></td>
+<td style="text-align: left;">1-4</td>
 <td style="text-align: left;">HTTP 与 HTTPS 报文解剖</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>02 API 通信</strong></td>
-<td style="text-align: left;"><a href="02-api/2-1-rest-json/">2-1</a></td>
+<td style="text-align: left;">2-1</td>
 <td style="text-align: left;">REST API、请求方法与 JSON</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">02 API 通信</td>
-<td style="text-align: left;"><a href="02-api/2-2-status-headers/">2-2</a></td>
-<td style="text-align: left;">状态码与 Header 密码本</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">2-2</td>
+<td style="text-align: left;">状态码与 Header 速查</td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">02 API 通信</td>
-<td style="text-align: left;"><a href="02-api/2-3-auth-env/">2-3</a></td>
+<td style="text-align: left;">2-3</td>
 <td style="text-align: left;">API Key、Token 与 <code>.env</code> 鉴权</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">02 API 通信</td>
-<td style="text-align: left;"><a href="02-api/2-4-streaming-ws-webhook/">2-4</a></td>
+<td style="text-align: left;">2-4</td>
 <td style="text-align: left;">SSE 流式、WebSocket 与 Webhook</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>03 Web 架构</strong></td>
-<td style="text-align: left;"><a href="03-web/3-1-frontend-backend/">3-1</a></td>
+<td style="text-align: left;">3-1</td>
 <td style="text-align: left;">前端、后端与静态托管</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">03 Web 架构</td>
-<td style="text-align: left;"><a href="03-web/3-2-devtools-network/">3-2</a></td>
+<td style="text-align: left;">3-2</td>
 <td style="text-align: left;">浏览器 DevTools 抓包定位</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">03 Web 架构</td>
-<td style="text-align: left;"><a href="03-web/3-3-cors/">3-3</a></td>
-<td style="text-align: left;">CORS 跨域报错彻底终结</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">3-3</td>
+<td style="text-align: left;">CORS 跨域原理与排查</td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">03 Web 架构</td>
-<td style="text-align: left;"><a href="03-web/3-4-cookies-jwt/">3-4</a></td>
+<td style="text-align: left;">3-4</td>
 <td style="text-align: left;">登录态：Cookie、Session 与 JWT</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>04 Docker 容器</strong></td>
-<td style="text-align: left;"><a href="04-docker/4-1-image-container/">4-1</a></td>
+<td style="text-align: left;">4-1</td>
 <td style="text-align: left;">镜像、容器与环境隔离</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">04 Docker 容器</td>
-<td style="text-align: left;"><a href="04-docker/4-2-ports-volumes/">4-2</a></td>
+<td style="text-align: left;">4-2</td>
 <td style="text-align: left;">端口映射 <code>-p</code> 与数据卷 <code>-v</code></td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">04 Docker 容器</td>
-<td style="text-align: left;"><a href="04-docker/4-3-container-network/">4-3</a></td>
+<td style="text-align: left;">4-3</td>
 <td style="text-align: left;">容器网络与 <code>localhost</code> 陷阱</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">04 Docker 容器</td>
-<td style="text-align: left;"><a href="04-docker/4-4-dockerfile-compose/">4-4</a></td>
-<td style="text-align: left;">逐行精读 <code>Dockerfile</code> 与 <code>docker-compose.yml</code></td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">4-4</td>
+<td style="text-align: left;">精读 <code>Dockerfile</code> 与 <code>docker-compose.yml</code></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>05 代理与部署</strong></td>
-<td style="text-align: left;"><a href="05-deploy/5-1-reverse-proxy/">5-1</a></td>
-<td style="text-align: left;">正向代理 vs 反向代理 (Nginx)</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">5-1</td>
+<td style="text-align: left;">正向代理与反向代理 (Nginx)</td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">05 代理与部署</td>
-<td style="text-align: left;"><a href="05-deploy/5-2-nginx-502-504/">5-2</a></td>
-<td style="text-align: left;">读懂 Nginx 配置与 <code>502</code>/<code>504</code></td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">5-2</td>
+<td style="text-align: left;">Nginx 配置与 <code>502</code> / <code>504</code> 排查</td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">05 代理与部署</td>
-<td style="text-align: left;"><a href="05-deploy/5-3-public-deploy-tunnel/">5-3</a></td>
+<td style="text-align: left;">5-3</td>
 <td style="text-align: left;">云服务器、HTTPS 与内网穿透</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>06 AI 高频坑</strong></td>
-<td style="text-align: left;"><a href="06-ai-traps/6-1-proxy-env-traps/">6-1</a></td>
+<td style="text-align: left;">6-1</td>
 <td style="text-align: left;">代理环境变量与梯子冲突</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 <tr>
-<td style="text-align: left;">06 AI 高频坑</td>
-<td style="text-align: left;"><a href="06-ai-traps/6-2-llm-sse-ollama/">6-2</a></td>
+<td style="text-align: left;">6-2</td>
 <td style="text-align: left;">大模型流式超时与容器连 Ollama</td>
-<td style="text-align: left;"><span class="status-badge status-locked">未解锁</span></td>
+<td style="text-align: left;">未解锁</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="_2">随课成长的两本速查宝典<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="cheatsheet/errors/">高频报错字典 &amp; AI 指挥话术</a>：按报错关键词反查本质原因，直接附带精准指挥 AI 修复的提示词模板。</li>
-<li><a href="cheatsheet/commands/">排错命令与 <code>.env</code> 工具箱</a>：<code>lsof</code>、<code>curl</code>、<code>dig</code>、<code>docker logs</code> 等“十秒定位真相”命令速查。</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">线上网址与本地预览</p>
-<ul>
-<li><strong>线上永久访问</strong>：<a href="https://cccphoenix.github.io/web-mastery-notes/">https://cccphoenix.github.io/web-mastery-notes/</a>（每通关一节后自动同步更新）</li>
-<li><strong>本地实时预览</strong>：在项目目录运行 <code>.venv/bin/mkdocs serve</code>，浏览器打开 <code>http://127.0.0.1:8000</code> 即可预览。</li>
-</ul>
-</div>
+<h2 id="3">3 本地渲染文档<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>如需在本地实时预览或修改笔记：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/bin/mkdocs<span class="w"> </span>serve
+</span></code></pre></div>
+<p>浏览器打开 <code>http://127.0.0.1:8000</code> 即可查看渲染结果。</p>
 
 
 
@@ -1892,13 +1648,13 @@
         
         
           
-          <a href="01-network/" class="md-footer__link md-footer__link--next" aria-label="下一页: 01 网络连接底层">
+          <a href="01-network/1-1-ip-port-bind/" class="md-footer__link md-footer__link--next" aria-label="下一页: 1-1 IP、端口与 127.0.0.1 vs 0.0.0.0">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                01 网络连接底层
+                1-1 IP、端口与 127.0.0.1 vs 0.0.0.0
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1935,7 +1691,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>

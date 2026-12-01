@@ -5,10 +5,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/01-network/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/01-network/1-1-ip-port-bind/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -22,10 +18,6 @@
     </url>
     <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/01-network/1-4-http-https/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/02-api/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -45,10 +37,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/03-web/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/03-web/3-1-frontend-backend/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -62,10 +50,6 @@
     </url>
     <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/03-web/3-4-cookies-jwt/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/04-docker/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -85,10 +69,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/05-deploy/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/05-deploy/5-1-reverse-proxy/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -101,19 +81,11 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/06-ai-traps/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/06-ai-traps/6-1-proxy-env-traps/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://cccphoenix.github.io/web-mastery-notes/06-ai-traps/6-2-llm-sse-ollama/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://cccphoenix.github.io/web-mastery-notes/cheatsheet/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="面向架构理解与 AI 精准排错的系统化 Web / 网络 / API / Docker 通关笔记">
+        <meta name="description" content="网络、API、Web、Docker、反向代理与排错实战笔记">
       
       
         <meta name="author" content="cccPhoenix">
@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://cccphoenix.github.io/web-mastery-notes/05-deploy/5-1-reverse-proxy/">
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../../04-docker/4-4-dockerfile-compose/">
       
       
         <link rel="next" href="../5-2-nginx-502-504/">
@@ -29,7 +29,7 @@
     
     
       
-        <title>5-1 正向代理 vs 反向代理 (Nginx) - Web 全链路实战手册</title>
+        <title>5-1 正向代理与反向代理 (Nginx) - Web 全链路实战手册</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#5-1-vs-nginx" class="md-skip">
+        <a href="#5-1-nginx" class="md-skip">
           跳转至
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              5-1 正向代理 vs 反向代理 (Nginx)
+              5-1 正向代理与反向代理 (Nginx)
             
           </span>
         </div>
@@ -265,33 +265,15 @@
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
         
-          
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../.." class="md-nav__link ">
-              
   
   
   <span class="md-ellipsis">
     
   
-    首页与闯关地图
+    首页
   
 
     
@@ -299,26 +281,7 @@
   
   
 
-            </a>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    首页与闯关地图
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
-      
+      </a>
     </li>
   
 
@@ -331,20 +294,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -355,9 +304,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../01-network/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -371,14 +319,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
@@ -390,8 +332,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -520,20 +460,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -544,9 +470,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../02-api/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -560,14 +485,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
@@ -579,8 +498,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -624,7 +541,7 @@
   <span class="md-ellipsis">
     
   
-    2-2 状态码与 Header 密码本
+    2-2 状态码与 Header 速查
   
 
     
@@ -709,20 +626,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -733,9 +636,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../03-web/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -749,14 +651,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
@@ -768,8 +664,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -841,7 +735,7 @@
   <span class="md-ellipsis">
     
   
-    3-3 CORS 跨域报错彻底终结
+    3-3 CORS 跨域原理与排查
   
 
     
@@ -898,20 +792,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -922,9 +802,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../04-docker/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -938,14 +817,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
@@ -957,8 +830,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1058,7 +929,7 @@
   <span class="md-ellipsis">
     
   
-    4-4 逐行精读 Dockerfile 与 Compose
+    4-4 精读 Dockerfile 与 docker-compose.yml
   
 
     
@@ -1089,18 +960,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -1111,9 +970,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1127,14 +985,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_6">
@@ -1146,8 +998,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1172,7 +1022,7 @@
   <span class="md-ellipsis">
     
   
-    5-1 正向代理 vs 反向代理 (Nginx)
+    5-1 正向代理与反向代理 (Nginx)
   
 
     
@@ -1190,7 +1040,7 @@
   <span class="md-ellipsis">
     
   
-    5-1 正向代理 vs 反向代理 (Nginx)
+    5-1 正向代理与反向代理 (Nginx)
   
 
     
@@ -1219,7 +1069,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本关通关目标
+        本节要点
       
     </span>
   </a>
@@ -1249,7 +1099,7 @@
   <span class="md-ellipsis">
     
   
-    5-2 读懂 Nginx 配置与 502/504
+    5-2 Nginx 配置与 502 / 504 排查
   
 
     
@@ -1306,16 +1156,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -1326,9 +1166,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../06-ai-traps/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1342,14 +1181,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -1361,8 +1194,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1435,16 +1266,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-    
     
     
     
@@ -1455,15 +1276,14 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../cheatsheet/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
     
   
-    排错手册
+    排错速查
   
 
     
@@ -1471,27 +1291,19 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    排错手册
+    排错速查
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
             
               
                 
@@ -1507,7 +1319,7 @@
   <span class="md-ellipsis">
     
   
-    高频报错字典 & AI 指挥话术
+    高频报错字典
   
 
     
@@ -1535,7 +1347,7 @@
   <span class="md-ellipsis">
     
   
-    排错命令与 .env 工具箱
+    排错命令工具箱
   
 
     
@@ -1586,7 +1398,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本关通关目标
+        本节要点
       
     </span>
   </a>
@@ -1613,15 +1425,13 @@
   
 
 
-<h1 id="5-1-vs-nginx">5-1 正向代理 vs 反向代理 (Nginx)<a class="headerlink" href="#5-1-vs-nginx" title="Permanent link">&para;</a></h1>
-<p><span class="status-badge status-locked">未解锁</span></p>
-<div class="admonition abstract">
-<p class="admonition-title">防剧透锁定中</p>
-<p>为保证每关硬核排错与费曼复述的真实效果，本页将在你通关对应关卡后自动沉淀完整笔记、图解与报错速查卡。</p>
-</div>
-<h2 id="_1">本关通关目标<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h1 id="5-1-nginx">5-1 正向代理与反向代理 (Nginx)<a class="headerlink" href="#5-1-nginx" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>状态：尚未解锁。完成本节排错验收后写入完整正文。</p>
+</blockquote>
+<h2 id="_1">本节要点<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>用门卫/前台类比分清正向代理与反向代理，理解一台服务器如何同时托管多个域名和 API 服务。</li>
+<li>区分正向代理与反向代理的职责，理解反向代理如何完成多服务路由与入口统一。</li>
 </ul>
 
 
@@ -1658,7 +1468,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="上一页: 05 反向代理与公网部署">
+          <a href="../../04-docker/4-4-dockerfile-compose/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 4-4 精读 Dockerfile 与 docker-compose.yml">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1668,20 +1478,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                05 反向代理与公网部署
+                4-4 精读 Dockerfile 与 docker-compose.yml
               </div>
             </div>
           </a>
         
         
           
-          <a href="../5-2-nginx-502-504/" class="md-footer__link md-footer__link--next" aria-label="下一页: 5-2 读懂 Nginx 配置与 502/504">
+          <a href="../5-2-nginx-502-504/" class="md-footer__link md-footer__link--next" aria-label="下一页: 5-2 Nginx 配置与 502 / 504 排查">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                5-2 读懂 Nginx 配置与 502/504
+                5-2 Nginx 配置与 502 / 504 排查
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1718,7 +1528,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
