@@ -12,3 +12,6 @@
 | 指定 DNS 服务器查看 TTL 与答案 | `dig @223.5.5.5 <域名> +noall +answer +stats` | `@IP` 指定提问的 DNS；`+noall` 清空默认输出；`+answer` 显示答案与 TTL；`+stats` 显示耗时与服务器 | 1-2 |
 | 查看 macOS 实际生效的域名解析 | `dscacheutil -q host -a name <域名>` | Directory Service Cache Utility；`-q host` 查主机解析；`-a name` 按域名匹配（含 `/etc/hosts` 与系统缓存） | 1-2 |
 | 静默测试请求并打印报错 | `curl -sS --max-time 3 <URL>` | `curl` (Client URL)；`-s` 隐去进度条；`-S` 出错时仍显示错误信息；`--max-time 3` 最多等 3 秒 | 1-2 |
+| 测试目标 IP 的某 TCP 端口是否连通 | `nc -zv -G 2 <IP> <端口>` | `nc` (netcat)；`-z` 只握手不发数据；`-v` 输出详情；`-G 2` macOS 建连超时 2 秒（Linux 用 `-w 2`） | 1-3 |
+| 区分建连超时与总耗时排查请求 | `curl -v --connect-timeout 3 --max-time 10 <URL>` | `-v` 打印建连与收发全过程；`--connect-timeout` 限握手耗时；`--max-time` 限总耗时 | 1-3 |
+| 发送 ICMP 探活（仅测网络层，无端口概念） | `ping -c 4 <IP/域名>` | `-c 4` (count) 发 4 个包后停止；禁 ping 服务器不通属正常，测端口请用 `nc -zv` | 1-3 |
