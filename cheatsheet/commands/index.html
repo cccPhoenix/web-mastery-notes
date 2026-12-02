@@ -1416,6 +1416,24 @@
 <td style="text-align: left;"><code>curl</code> (Client URL)；<code>-s</code> 隐去进度条；<code>-S</code> 出错时仍显示错误信息；<code>--max-time 3</code> 最多等 3 秒</td>
 <td style="text-align: left;">1-2</td>
 </tr>
+<tr>
+<td style="text-align: left;">测试目标 IP 的某 TCP 端口是否连通</td>
+<td style="text-align: left;"><code>nc -zv -G 2 &lt;IP&gt; &lt;端口&gt;</code></td>
+<td style="text-align: left;"><code>nc</code> (netcat)；<code>-z</code> 只握手不发数据；<code>-v</code> 输出详情；<code>-G 2</code> macOS 建连超时 2 秒（Linux 用 <code>-w 2</code>）</td>
+<td style="text-align: left;">1-3</td>
+</tr>
+<tr>
+<td style="text-align: left;">区分建连超时与总耗时排查请求</td>
+<td style="text-align: left;"><code>curl -v --connect-timeout 3 --max-time 10 &lt;URL&gt;</code></td>
+<td style="text-align: left;"><code>-v</code> 打印建连与收发全过程；<code>--connect-timeout</code> 限握手耗时；<code>--max-time</code> 限总耗时</td>
+<td style="text-align: left;">1-3</td>
+</tr>
+<tr>
+<td style="text-align: left;">发送 ICMP 探活（仅测网络层，无端口概念）</td>
+<td style="text-align: left;"><code>ping -c 4 &lt;IP/域名&gt;</code></td>
+<td style="text-align: left;"><code>-c 4</code> (count) 发 4 个包后停止；禁 ping 服务器不通属正常，测端口请用 <code>nc -zv</code></td>
+<td style="text-align: left;">1-3</td>
+</tr>
 </tbody>
 </table>
 

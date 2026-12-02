@@ -458,10 +458,65 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-iptcpudp-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 网络分层直觉：IP、TCP/UDP 与 HTTP 的分工
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. TCP 三次握手与关键标志位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. “两道门”模型：防火墙放行 vs 进程监听
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 三大经典 TCP 报错对照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 本节命令与参数逐项拆解
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本节要点
+        延伸阅读
       
     </span>
   </a>
@@ -1395,10 +1450,65 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-iptcpudp-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 网络分层直觉：IP、TCP/UDP 与 HTTP 的分工
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. TCP 三次握手与关键标志位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. “两道门”模型：防火墙放行 vs 进程监听
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 三大经典 TCP 报错对照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 本节命令与参数逐项拆解
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本节要点
+        延伸阅读
       
     </span>
   </a>
@@ -1426,12 +1536,133 @@
 
 
 <h1 id="1-3-tcp">1-3 TCP 连接与三大经典报错<a class="headerlink" href="#1-3-tcp" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>状态：当前章节（进行中）。完成本节排错验收后写入完整正文。</p>
-</blockquote>
-<h2 id="_1">本节要点<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="1-iptcpudp-http">1. 网络分层直觉：IP、TCP/UDP 与 HTTP 的分工<a class="headerlink" href="#1-iptcpudp-http" title="Permanent link">&para;</a></h2>
+<p>网络通信采用分层封装，每一层只解决一个问题：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>应用层：HTTP / HTTPS / API（真正的业务内容：网页 HTML、JSON 数据）
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   ↓ 装进
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>传输层：TCP / UDP（送到具体“端口”，决定是否可靠重传与保序）
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   ↓ 装进
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>网络层：IP（负责跨路由器找到目标机器）
+</span></code></pre></div>
+<p><strong>TCP 与 UDP 的核心区别：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">协议</th>
+<th style="text-align: left;">全称</th>
+<th style="text-align: left;">核心特性</th>
+<th style="text-align: left;">典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>UDP</strong></td>
+<td style="text-align: left;">User Datagram Protocol（用户数据报协议）</td>
+<td style="text-align: left;">不提前建连接，发出即止；不保序、不重传，但延迟极低</td>
+<td style="text-align: left;">DNS 查询（53 端口）、音视频通话、直播、网游同步</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TCP</strong></td>
+<td style="text-align: left;">Transmission Control Protocol（传输控制协议）</td>
+<td style="text-align: left;">必须先建立连接；编号传输、丢包重传、乱序重排，保证字节完整</td>
+<td style="text-align: left;">HTTP/HTTPS 网页、REST API、SSH、数据库连接</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-tcp">2. TCP 三次握手与关键标志位<a class="headerlink" href="#2-tcp" title="Permanent link">&para;</a></h2>
+<p>在传输 HTTP 数据之前，客户端和服务端内核会自动完成<strong>三次握手（Three-way Handshake）</strong>，确认双方收发能力都正常。核心标志位：</p>
 <ul>
-<li>区分 <code>Connection refused</code>、<code>Connection timed out</code> 和 <code>Connection reset by peer</code> 对应的故障点。</li>
+<li><strong><code>SYN</code></strong>（Synchronize）：发起连接请求并同步初始序号。</li>
+<li><strong><code>ACK</code></strong>（Acknowledge）：确认收到对方的包。</li>
+<li><strong><code>RST</code></strong>（Reset）：强制拒绝连接或立刻掐断已建立的连接。</li>
+</ul>
+<p>正常建连流程：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>客户端                                    服务端 (IP:端口)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  │ ────────── 1. SYN (请求连接) ──────────▶ │  确认：客户端能发、服务端能收
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  │ ◀───────── 2. SYN-ACK (同意并确认) ──── │  确认：服务端能发、客户端能收
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  │ ────────── 3. ACK (确认收到) ──────────▶ │  双向确认完毕，管道打通
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  │ ══════════ 开始传输 HTTP / 业务数据 ════ │
+</span></code></pre></div>
+<h2 id="3-vs">3. “两道门”模型：防火墙放行 vs 进程监听<a class="headerlink" href="#3-vs" title="Permanent link">&para;</a></h2>
+<p>公网服务器共有 65535 个端口，为防扫描和攻击，数据包进入操作系统前会先经过<strong>防火墙 / 云服务器安全组（Security Group）</strong>。防火墙采用白名单机制：<strong>“放行（Allow）”</strong>指在入站规则中明确允许某端口的流量进入；未写进白名单的端口默认被静默丢弃（<strong><code>DROP</code></strong>，直接扔掉数据包且不给任何回复）。</p>
+<p>因此外部请求访问 <code>47.100.10.20:8000</code> 必须依次通过两道门：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>客户端发出 TCP SYN → 47.100.10.20:8000
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>          │
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>          ▼
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>【第 1 道门：安全组 / 防火墙（入站白名单）】
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>   ├─ 未放行 8000 ──▶ 静默 DROP（不回话）──▶ 客户端反复重发 SYN 直到超时：Connection timed out
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>   └─ 已放行 8000 ──▶ 放数据包进入服务器操作系统
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>                          │
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>                          ▼
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>【第 2 道门：服务器内进程 LISTEN（绑定地址与端口）】
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>   ├─ 进程未启动 / 端口错 / 只绑了 127.0.0.1 ──▶ 内核秒回 RST ──▶ 客户端瞬间报错：Connection refused
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   └─ 进程绑定在 0.0.0.0:8000 ────────────────▶ 回发 SYN-ACK ──▶ TCP 三次握手成功
+</span></code></pre></div>
+<h2 id="4-tcp">4. 三大经典 TCP 报错对照<a class="headerlink" href="#4-tcp" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">报错名称</th>
+<th style="text-align: left;">常见报错特征（curl / Node / Python）</th>
+<th style="text-align: left;">三次握手成没成</th>
+<th style="text-align: left;">底层发生了什么</th>
+<th style="text-align: left;">优先排查点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>Connection refused</code></strong></td>
+<td style="text-align: left;"><code>curl (7)</code> / <code>ECONNREFUSED</code> / <code>ConnectionRefusedError</code>；<strong>瞬间报错（&lt; 50ms）</strong></td>
+<td style="text-align: left;"><strong>未成</strong></td>
+<td style="text-align: left;">包已到达目标机器（防火墙放行了），但该端口无人 <code>LISTEN</code>，内核秒回 <code>RST</code></td>
+<td style="text-align: left;">目标机上服务是否启动、端口是否写错、是否只绑了 <code>127.0.0.1</code>、<code>/etc/hosts</code> 是否指错</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Connection timed out</code></strong></td>
+<td style="text-align: left;"><code>curl (28)</code> / <code>ETIMEDOUT</code> / <code>TimeoutError</code>；<strong>卡死干等很久</strong></td>
+<td style="text-align: left;"><strong>未成</strong></td>
+<td style="text-align: left;"><code>SYN</code> 石沉大海，既无 <code>SYN-ACK</code> 也无 <code>RST</code>（常被防火墙静默 <code>DROP</code>）</td>
+<td style="text-align: left;">云服务器安全组 / 系统防火墙（<code>ufw</code>/<code>iptables</code>）是否放行该端口、IP 是否正确、网络路由或代理是否不通</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Connection reset by peer</code></strong></td>
+<td style="text-align: left;"><code>curl (56)</code> / <code>ECONNRESET</code> / <code>ConnectionResetError</code>（近亲：<code>curl (52) Empty reply</code>、<code>EOF</code>）</td>
+<td style="text-align: left;"><strong>已成</strong></td>
+<td style="text-align: left;">建连成功甚至已发数据后，对方或中间设备突然发 <code>RST</code> 强行掐断连接</td>
+<td style="text-align: left;">对端服务日志（是否处理请求时崩溃/OOM）、HTTP 与 HTTPS 协议是否搞反、中间代理/防火墙拦截、长连接超时被踢</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 本节命令与参数逐项拆解<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">词根与逐参数含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>nc -zv -G 2 47.100.10.20 8000</code></td>
+<td style="text-align: left;"><code>nc</code> = <strong>n</strong>et<strong>c</strong>at；<code>-z</code>（zero-I/O）只做 TCP 三次握手测端口通不通、不发业务数据；<code>-v</code>（verbose）打印详细成功/失败原因；<code>-G 2</code>（macOS）设置 TCP 建连超时 2 秒（Linux 上为 <code>-w 2</code>）。IP 与端口间用空格分隔</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl -v --connect-timeout 3 --max-time 10 &lt;URL&gt;</code></td>
+<td style="text-align: left;"><code>-v</code>（verbose）打印 DNS、TCP 建连、请求头与响应头；<code>--connect-timeout 3</code> 仅限制建连阶段最多等 3 秒；<code>--max-time 10</code> 限制整个请求从开始到收完数据的总时长（调大模型 API 时两者区分很关键）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ping -c 4 &lt;IP/域名&gt;</code></td>
+<td style="text-align: left;">发 <strong>ICMP</strong> 探活包，<code>-c 4</code>（count）发 4 次自动停止。注意：<code>ping</code> <strong>不是 TCP，没有端口概念</strong>；且很多云服务器默认禁 ping，因此 <code>ping</code> 不通不代表服务器挂了，<code>ping</code> 得通也不代表 8000 端口开了</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>提示：若 macOS 开启了代理软件的 TUN 模式，代理可能在本地虚拟网卡先行接管外网 TCP 握手，导致 <code>nc</code> 测公网 IP 时误显示 <code>succeeded</code>；在测本机、局域网或云服务器内部端口时 <code>nc -zv</code> 结果完全可靠。</p>
+</blockquote>
+<h2 id="_1">延伸阅读<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://developer.mozilla.org/zh-CN/docs/Glossary/TCP">MDN 中文词汇表：TCP</a></li>
+<li><a href="https://developer.mozilla.org/zh-CN/docs/Glossary/TCP_handshake">MDN 中文词汇表：TCP 握手</a></li>
 </ul>
 
 

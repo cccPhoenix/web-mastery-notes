@@ -1400,6 +1400,24 @@
 <td style="text-align: left;">旧 DNS 记录的 TTL 尚未过期，本地或上游递归 DNS 仍在使用缓存</td>
 <td style="text-align: left;">用 <code>dscacheutil -q host -a name &lt;域名&gt;</code> 核对当前生效 IP，等待旧 TTL 过期或临时刷新本机 DNS 缓存</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>Connection refused</code> / <code>ECONNREFUSED</code> / <code>curl (7)</code>（几乎瞬间报错）</td>
+<td style="text-align: left;">1-3</td>
+<td style="text-align: left;">数据包已到达目标机器，但目标端口无进程 <code>LISTEN</code>，内核秒回 <code>RST</code></td>
+<td style="text-align: left;">检查目标机服务是否运行、端口是否正确、监听地址是否为 <code>0.0.0.0</code>（用 <code>lsof -nP -iTCP:&lt;port&gt; -sTCP:LISTEN</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Connection timed out</code> / <code>ETIMEDOUT</code> / <code>curl (28)</code>（卡住干等很久）</td>
+<td style="text-align: left;">1-3</td>
+<td style="text-align: left;"><code>SYN</code> 包石沉大海（最常见：云服务器安全组/防火墙未放行端口直接 <code>DROP</code>，或 IP/路由/代理不通）</td>
+<td style="text-align: left;">检查云平台安全组入站白名单和系统防火墙是否放行该 TCP 端口，核对 IP 与网络链路</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Connection reset by peer</code> / <code>ECONNRESET</code> / <code>curl (56)</code></td>
+<td style="text-align: left;">1-3</td>
+<td style="text-align: left;">TCP 三次握手已成功，但通信中途被对端或中间代理强行发 <code>RST</code> 掐断</td>
+<td style="text-align: left;">检查 HTTP/HTTPS 协议是否搞反、查看服务端崩溃/OOM 日志、排查代理或防火墙拦截</td>
+</tr>
 </tbody>
 </table>
 
