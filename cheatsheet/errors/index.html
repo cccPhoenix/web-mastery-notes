@@ -1382,6 +1382,24 @@
 <td style="text-align: left;">目标端口已被另一个进程占用（旧进程未退出或端口冲突）</td>
 <td style="text-align: left;">用 <code>lsof -nP -iTCP:&lt;port&gt; -sTCP:LISTEN</code> 查出占用进程 <code>PID</code>，<code>kill &lt;PID&gt;</code> 释放端口，或改用空闲端口</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>Could not resolve host</code> / <code>getaddrinfo ENOTFOUND</code> / <code>nodename nor servname</code></td>
+<td style="text-align: left;">1-2</td>
+<td style="text-align: left;">域名解析失败，还没拿到目标 IP（请求根本未发往对方服务器）</td>
+<td style="text-align: left;">① 检查 URL 域名是否拼错或未配置解析记录；② 检查本机网络、DNS 配置与代理状态；用 <code>dig +short &lt;域名&gt;</code> 与 <code>dscacheutil -q host -a name &lt;域名&gt;</code> 交叉验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">别人能访问某域名，唯独本机报 <code>Connection refused</code>，但 <code>dig</code> 查出的 IP 正常</td>
+<td style="text-align: left;">1-2</td>
+<td style="text-align: left;"><code>/etc/hosts</code> 曾把该域名指向 <code>127.0.0.1</code> 或旧 IP；<code>dig</code> 无视 <code>/etc/hosts</code> 所以看不出来</td>
+<td style="text-align: left;">用 <code>cat /etc/hosts</code> 或 <code>dscacheutil -q host -a name &lt;域名&gt;</code> 检查是否被本机 hosts 劫持，删除多余条目即可</td>
+</tr>
+<tr>
+<td style="text-align: left;">域名刚改指向新服务器 IP，但本机仍访问到旧站点</td>
+<td style="text-align: left;">1-2</td>
+<td style="text-align: left;">旧 DNS 记录的 TTL 尚未过期，本地或上游递归 DNS 仍在使用缓存</td>
+<td style="text-align: left;">用 <code>dscacheutil -q host -a name &lt;域名&gt;</code> 核对当前生效 IP，等待旧 TTL 过期或临时刷新本机 DNS 缓存</td>
+</tr>
 </tbody>
 </table>
 
